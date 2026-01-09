@@ -1,71 +1,82 @@
-# CyberArk-PAS-Enterprise-Deployment
-
-# Project Title: [Descriptive PAM / CyberArk Capability Name]
+# CyberArk Privileged Access Security (PAS) – Enterprise Deployment
 
 ## Overview
 
-This project demonstrates the design, implementation, and operational validation of a
-**Privileged Access Management (PAM) capability using CyberArk** within a
-**regulated, mission-critical environment**.
+This project demonstrates the **enterprise deployment, hardening, and operational validation**
+of a **CyberArk Privileged Access Security (PAS)** environment designed for use in
+**regulated, mission-critical systems**.
 
-The implementation is aligned with:
-- Risk Management Framework (RMF)
-- NIST SP 800-53 security controls
-- Least privilege and zero-trust principles
-- Audit and accreditation (ATO) expectations common to federal environments
+The implementation reflects how CyberArk PAM is deployed and operated in
+**federal and defense contractor environments**, with emphasis on:
+- Risk Management Framework (RMF) alignment
+- NIST SP 800-53 control support
+- Least privilege enforcement
+- Auditability and operational resilience
 
-This repository is structured to reflect how PAM solutions are **engineered, assessed,
-operated, and audited** in enterprise and government systems.
+This repository is structured to mirror real-world engineering, security review,
+and accreditation workflows.
 
 ---
 
 ## Mission & Security Objective
 
 **Objective:**  
-[Clearly state the security problem being solved — e.g., eliminate shared privileged
-credentials, enforce session accountability, secure application secrets, etc.]
+Eliminate unmanaged privileged credentials and enforce controlled, auditable,
+least-privilege access to critical systems.
 
-**Operational Impact:**
-- Reduces risk associated with privileged access misuse
-- Improves visibility, accountability, and control over privileged activity
-- Supports compliance with federal cybersecurity requirements
+**Security Outcomes:**
+- Centralized control of privileged credentials
+- Automated credential rotation and reconciliation
+- Full accountability for privileged access sessions
+- Reduced attack surface associated with shared or static credentials
 
 ---
 
 ## Scope of Implementation
 
-**In Scope:**
-- [CyberArk component(s): Vault, PSM, CPM, AIM, CCP, etc.]
-- [Target platforms: Windows, Linux, Applications, Network Devices]
-- [Authentication and access workflows]
+### In Scope
+- CyberArk Digital Vault
+- Password Vault Web Access (PVWA)
+- Central Policy Manager (CPM)
+- Privileged Session Manager (PSM)
+- Windows and Linux privileged accounts
+- Administrative and service account workflows
 
-**Out of Scope:**
-- [Explicit exclusions to demonstrate disciplined engineering scope control]
+### Out of Scope
+- End-user identity governance (IGA)
+- Cloud-native PAM services
+- Production enterprise integrations
 
 ---
 
 ## Architecture Overview
 
-**Logical Architecture:**
-- Tiered administrative access model (Tier 0 / Tier 1 / Tier 2)
-- Isolated CyberArk Vault with controlled trust relationships
-- Segregation of duties between administrators, auditors, and operators
+### Logical Architecture
 
-**Components Implemented:**
-- CyberArk Digital Vault
-- Privileged Session Manager (PSM)
-- Central Policy Manager (CPM)
-- [Additional components as applicable]
+- Tiered administrative model (Tier 0 / Tier 1 / Tier 2)
+- Isolated CyberArk Vault hosted on a hardened, dedicated system
+- Segregated network zones for Vault, web, and session components
+- Explicit trust relationships between PAM components only
 
-> Architecture decisions prioritize confidentiality, integrity, availability, and auditability.
+### Components Deployed
+
+| Component | Purpose |
+|---------|--------|
+| Digital Vault | Secure credential storage and policy enforcement |
+| PVWA | Administrative and access request interface |
+| CPM | Automated password rotation and reconciliation |
+| PSM | Controlled privileged session access and recording |
+
+Architecture decisions prioritize **confidentiality, integrity, availability,
+and auditability** in accordance with federal security expectations.
 
 ---
 
 ## Security Design Principles Applied
 
-- Least Privilege Enforcement
-- Credential Isolation and Rotation
-- Session Accountability and Monitoring
+- Least Privilege Access
+- Separation of Duties
+- Credential Isolation
 - Defense-in-Depth
 - Secure-by-Default Configuration
 - Explicit Trust Boundaries
@@ -74,20 +85,24 @@ credentials, enforce session accountability, secure application secrets, etc.]
 
 ## Implementation Details
 
-### Configuration Summary
-- Platform policies configured for automated credential rotation
-- Access controls enforced through CyberArk safes and roles
-- Session recording and monitoring enabled for privileged access
-- Strong authentication and authorization enforced
+### Credential Management
+- Automated password rotation policies enforced via CPM
+- Strong password complexity and change frequency requirements
+- Elimination of shared privileged credentials
 
-### Hardening Measures
-- Vault and component hardening per vendor and industry guidance
-- Removal of unnecessary services and access paths
-- Secure communication channels enforced
+### Access Controls
+- Role-based access via CyberArk safes
+- Dual-control workflows for privileged access
+- Time-bound access approvals
+
+### Session Management
+- Privileged access brokered exclusively through PSM
+- Full session recording and playback enabled
+- Command and activity accountability enforced
 
 ---
 
-## RMF & NIST Control Alignment
+## RMF & NIST 800-53 Control Alignment
 
 This implementation supports the following control families:
 
@@ -99,79 +114,77 @@ This implementation supports the following control families:
 | CM | Configuration Management |
 | CP | Contingency Planning |
 
-**Example Controls Supported:**
-- AC-2, AC-6, AC-17
-- IA-5, IA-7
-- AU-2, AU-12
-- CM-6
-- CP-9
+### Example Control Coverage
+- **AC-2 / AC-6:** Privileged access authorization and least privilege enforcement
+- **IA-5:** Secure management of authenticator information
+- **AU-2 / AU-12:** Privileged activity logging and review
+- **CM-6:** Secure configuration baselines
+- **CP-9:** Vault backup and recovery considerations
 
-> Control mappings are representative and intended to support ATO evidence development.
+This project produces artifacts suitable for **ATO evidence development and continuous monitoring**.
 
 ---
 
 ## Audit & Compliance Evidence
 
-Artifacts produced by this implementation include:
+Generated evidence includes:
 - Privileged session recordings
 - Credential change and reconciliation logs
-- Access approval and entitlement documentation
+- Safe membership and role assignments
 - Configuration baselines and screenshots
 
-These artifacts are suitable for:
+Artifacts are structured to support:
 - Internal security assessments
 - External audits
-- Continuous monitoring activities
+- RMF continuous monitoring activities
 
 ---
 
 ## Validation & Testing
 
-**Validation Activities:**
-- Successful credential rotation verification
-- Session access enforcement testing
-- Unauthorized access attempt validation
-- Failover / recovery verification (if applicable)
+### Validation Activities
+- Credential rotation success verification
+- Unauthorized access attempt testing
+- Session recording validation
+- Failover and recovery validation (where applicable)
 
-**Results:**
-- Privileged access restricted to authorized users only
-- All privileged sessions fully recorded and auditable
-- No hard-coded or unmanaged credentials present
+### Results
+- All privileged access is authenticated, authorized, and recorded
+- No hard-coded or unmanaged privileged credentials remain
+- Access violations are logged and auditable
 
 ---
 
 ## Operational Considerations
 
-- Routine maintenance procedures documented
-- Monitoring and alerting considerations identified
-- Scalability and performance impacts evaluated
-- Integration readiness for SIEM and ticketing systems
+- Routine maintenance and monitoring requirements identified
+- Performance and scalability considerations documented
+- Integration readiness for SIEM and ticketing platforms
+- Operational roles and responsibilities clearly defined
 
 ---
 
 ## Lessons Learned & Engineering Considerations
 
-- [Key implementation insight]
-- [Operational risk mitigated]
-- [Scalability or compliance consideration]
+- PAM effectiveness depends on strict architectural discipline
+- Early alignment with RMF requirements reduces audit friction
+- Automation is essential for operational scalability
 
-These considerations reflect real-world operational constraints in
-high-assurance environments.
+These lessons reflect real-world constraints in high-assurance environments.
 
 ---
 
-## How This Maps to Enterprise / Federal PAM Operations
+## Federal & Enterprise Relevance
 
-This project mirrors how PAM solutions are:
-- Designed by security engineers
+This implementation mirrors how CyberArk PAS is:
+- Engineered by PAM teams
 - Reviewed by ISSOs and auditors
 - Evaluated during ATO
-- Operated by SOC and IAM teams
+- Operated in mission-critical systems
 
 ---
 
 ## Disclaimer
 
-This repository is a **demonstration of technical capability and engineering approach**.
-No sensitive, proprietary, or classified information is included.
-
+This repository is a **technical demonstration only**.
+No proprietary, sensitive, or classified information is included.
